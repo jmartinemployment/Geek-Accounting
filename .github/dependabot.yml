@@ -9,8 +9,3 @@ updates:
     directory: "/src/Api"
     schedule:
       interval: "monthly"
-
-  - package-ecosystem: "npm"
-    directory: "/src/Web"
-    schedule:
-      interval: "monthly"

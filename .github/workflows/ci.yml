@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ci: ${{ steps.filter.outputs.ci }}
-      frontend: ${{ steps.filter.outputs.frontend }}
       worker: ${{ steps.filter.outputs.worker }}
       backend: ${{ steps.filter.outputs.backend }}
       database: ${{ steps.filter.outputs.database }}
@@ -31,8 +30,6 @@ jobs:
           filters: |
             ci:
               - '.github/workflows/ci.yml'
-            frontend:
-              - 'src/Web/**'
             worker:
               - 'src/Api/*.ts'
               - 'src/Api/test/**'
@@ -67,36 +64,6 @@ jobs:
               - 'test/AccountGo.BackendTests/Architecture/**'
               - 'test/AccountGo.ServicesTests/WorkspacePolicyCoordinationRaceTests.cs'
               - 'test/AccountGo.ServicesTests/PersonalWorkspaceConversionScriptTests.cs'
-
-  web:
-    name: Build Web
-    needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.ci == 'true' || needs.changes.outputs.frontend == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: src/Web/pnpm-lock.yaml
-
-      - name: Install
-        working-directory: src/Web
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        working-directory: src/Web
-        run: pnpm run build
-
-      - name: Test
-        working-directory: src/Web
-        run: pnpm test
 
   api-tests:
     name: API tests (SQLite)
