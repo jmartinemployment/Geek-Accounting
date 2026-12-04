@@ -19,6 +19,7 @@ Closes # (issue number if applicable)
 - [ ] Backend API (`src/Api`)
 - [ ] Core Domain & Services (`src/Core`)
 - [ ] Services & Persistence (`src/Services`, `src/Api/Data`)
+- [ ] Frontend Web SPA (`src/Web`)
 - [ ] Documentation (`docs/`)
 - [ ] Cloudflare / Deployment configurations
 
@@ -26,6 +27,7 @@ Closes # (issue number if applicable)
 
 Describe the tests that you ran to verify your changes:
 - [ ] Automated tests pass (`dotnet test`)
+- [ ] Frontend build and type checks pass (`pnpm build`)
 - [ ] Manual end-to-end verification performed
 - [ ] Verified against live SQLite / D1 database (no mock data introduced)
 

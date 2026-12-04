@@ -1,7 +1,7 @@
 version: "3"
 services: 
     api:
-        image: geek-accounting/api
+        image: accountgo/accountgoapi
         build:
             dockerfile: ./src/Api/Dockerfile
             context: .
